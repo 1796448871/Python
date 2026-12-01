@@ -9,9 +9,6 @@ services:
       COMMON_STORAGETYPE: local
       DEPLOY_MODE: STANDALONE
     command: milvus run standalone
-    ports:
-      - "${MILVUS_PORT:-19530}:19530"
-      - "9091:9091"
     volumes:
       - milvus_data:/var/lib/milvus
       - ./milvus/embedEtcd.yaml:/milvus/configs/embedEtcd.yaml:ro
@@ -25,8 +22,7 @@ services:
       retries: 10
       start_period: 90s
     restart: unless-stopped
-    networks:
-      - heima-net
+    network_mode: host
 
   attu:
     image: zilliz/attu:v3.0.0
@@ -53,3 +49,6 @@ volumes:
 networks:
   heima-net:
     driver: bridge
+
+
+# 页面管理端 http://127.0.0.1:3000/

@@ -22,6 +22,7 @@ dependencies = [
     "mineru-open-sdk>=0.2.5",
     "notebook>=7.5.2",
     "openai>=2.15.0",
+    "pymilvus>=3.0.4",
     "pypdf>=7.1.1",
     "python-dotenv>=1.2.1",
     "scipy>=1.17.1",
