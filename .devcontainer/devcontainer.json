@@ -8,6 +8,20 @@
   },
   // 容器创建后验证 uv 可用（幂等，可按需改成 "uv sync"）
   "postCreateCommand": "uv --version && uvx --version",
+  // 每次 Codespace 启动时自动启动 Milvus 和 Attu
+  "postStartCommand": "docker compose -f Agent-SSS/deploy/docker-compose.yml up -d",
+  "forwardPorts": [3000, 19530, 9091],
+  "portsAttributes": {
+    "3000": {
+      "label": "Attu - Milvus UI"
+    },
+    "19530": {
+      "label": "Milvus gRPC"
+    },
+    "9091": {
+      "label": "Milvus health API"
+    }
+  },
   "customizations": {
     "vscode": {
       "extensions": [

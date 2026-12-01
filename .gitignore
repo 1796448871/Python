@@ -16,6 +16,7 @@ venv/
 .env.*
 !.env.example
 
+Agent-SSS/deploy/milvus/user.yaml
 
 # LangGraph SQLite checkpoint 运行数据
 # db照常提交
